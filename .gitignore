@@ -10,8 +10,9 @@ buildNumber.properties
 .mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
 
-# Native images
-iceberg-*
+# Native image executables (but keep source directories)
+iceberg-core-*-1.0.0
+iceberg-*-1.0.0
 
 # IDE
 .idea/
