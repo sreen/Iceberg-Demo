@@ -20,9 +20,10 @@ iceberg-core-maint-demo/
 
 ## Prerequisites
 
-- **Java 17** or higher
+- **Java 25** or higher (GraalVM 25.0.1+8.1 recommended for native image builds)
 - **Maven 3.6+**
 - **Apache Iceberg 1.5.1** (managed via Maven)
+- **GraalVM Native Image** (optional, for building native executables)
 
 ## Building the Project
 
@@ -189,19 +190,48 @@ This project is designed to be compatible with **GraalVM native-image** compilat
 - ✅ **No Hadoop dependencies** - Uses InMemoryCatalog (pure Java)
 - ✅ **Minimal dependencies** - Only essential Iceberg and logging libraries
 
-To build a native image:
+### Setting Up GraalVM
+
+1. **Install GraalVM** (if not already installed):
+   ```bash
+   brew install --cask graalvm-jdk25
+   ```
+
+2. **Configure GraalVM for this project**:
+   ```bash
+   source setup-graalvm.sh
+   ```
+   
+   Or manually:
+   ```bash
+   export JAVA_HOME="/Library/Java/JavaVirtualMachines/graalvm-jdk-25.0.1+8.1/Contents/Home"
+   export PATH="$JAVA_HOME/bin:$PATH"
+   ```
+
+3. **Install Native Image component**:
+   ```bash
+   gu install native-image
+   ```
+
+### Building Native Images
+
+Use the provided script to build all native images:
 
 ```bash
-# Install GraalVM native-image
-gu install native-image
+./build-native-images.sh
+```
 
+Or build individually:
+
+```bash
 # Build native image for a module (example)
 native-image -jar iceberg-core-rewrite-data-files/target/iceberg-core-rewrite-data-files.jar \
     -H:Name=rewrite-data-files \
+    -H:ReflectionConfigurationFiles=native-image-configs/reflect-config.json \
     --no-fallback
 ```
 
-**Note:** You may need to provide additional native-image configuration for reflection and resources used by Iceberg.
+**Note:** The project includes reflection configuration in `native-image-configs/reflect-config.json` for Iceberg classes.
 
 ## Dependencies
 
