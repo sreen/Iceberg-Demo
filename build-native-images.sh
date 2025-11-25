@@ -1,9 +1,27 @@
 #!/bin/bash
 # Build native images for all Iceberg maintenance modules
+# Requires GraalVM with native-image component
 
 set -e
 
+# Ensure GraalVM is being used
+GRAALVM_HOME="/Library/Java/JavaVirtualMachines/graalvm-jdk-25.0.1+8.1/Contents/Home"
+if [ -d "$GRAALVM_HOME" ]; then
+    export JAVA_HOME="$GRAALVM_HOME"
+    export PATH="$JAVA_HOME/bin:$PATH"
+    echo "Using GraalVM: $JAVA_HOME"
+    java -version 2>&1 | head -1
+    echo ""
+fi
+
+# Check for native-image
+if ! command -v native-image &> /dev/null; then
+    echo "❌ native-image not found. Installing..."
+    gu install native-image
+fi
+
 echo "Building native images for Iceberg maintenance demos..."
+echo "Native Image version: $(native-image --version 2>&1 | head -1)"
 echo ""
 
 # Build the project first

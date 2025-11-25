@@ -1,0 +1,13 @@
+# GraalVM Version Configuration
+# This file documents the GraalVM version used in this project
+
+GRAALVM_VERSION=25.0.1+8.1
+GRAALVM_JDK_VERSION=25
+NATIVE_IMAGE_VERSION=8.1
+GRAALVM_HOME=/Library/Java/JavaVirtualMachines/graalvm-jdk-25.0.1+8.1/Contents/Home
+
+# To use GraalVM in this project:
+#   source setup-graalvm.sh
+#   or
+#   export JAVA_HOME="$GRAALVM_HOME"
+#   export PATH="$JAVA_HOME/bin:$PATH"

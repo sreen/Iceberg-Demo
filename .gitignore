@@ -13,6 +13,9 @@ buildNumber.properties
 # Native image executables (but keep source directories)
 iceberg-core-*-1.0.0
 iceberg-*-1.0.0
+iceberg-rewrite-*
+iceberg-expire-*
+iceberg-remove-*
 
 # IDE
 .idea/
